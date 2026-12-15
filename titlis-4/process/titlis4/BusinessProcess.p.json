@@ -1,0 +1,53 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/process.json",
+  "id" : "1A27A12610E2DA6A",
+  "config" : {
+    "data" : "titlis4.BusinessProcessData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "RequestStart",
+      "name" : "start",
+      "config" : {
+        "signature" : "start"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f2", "to" : "f3" }
+      ]
+    }, {
+      "id" : "f1",
+      "type" : "TaskEnd",
+      "visual" : {
+        "at" : { "x" : 352, "y" : 64 }
+      }
+    }, {
+      "id" : "f3",
+      "type" : "Script",
+      "config" : {
+        "output" : {
+          "code" : [
+            "",
+            "import ch.ivyteam.ivy.scripting.objects.DeserializerUtil;",
+            "import java.util.GregorianCalendar;",
+            "",
+            "DateTime dt = new DateTime();",
+            "",
+            "dt.ISO_PATTERN;",
+            "",
+            "dt.deepClone();",
+            "",
+            "DeserializerUtil.createRecordset(List.create(), 0);"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 224, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f4", "to" : "f1", "color" : "default" }
+      ]
+    } ]
+}
